@@ -5,3 +5,14 @@ CREATE table IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL
 
 );
+
+CREATE table if NOT EXISTS algs (
+
+    id VARCHAR(25) PRIMARY KEY,
+    user_id VARCHAR(25),
+    creation_time TIMESTAMP,
+    last_updated TIMESTAMP,
+
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    
+);
