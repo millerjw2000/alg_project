@@ -8,6 +8,8 @@ public class Alg {
     private String userId;
     private LocalDateTime creationTime;
     private LocalDateTime lastUpdated;
+    private String name;
+    private String description;
     
     public String getId() {
         return id;
@@ -33,5 +35,17 @@ public class Alg {
     public void setLastUpdated(LocalDateTime lastUpdated) {
         this.lastUpdated = lastUpdated;
     }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getDescription() {
+        return description;
+    }
+    public void setDescription(String description) {
+        this.description = description;
+    } 
     
 }

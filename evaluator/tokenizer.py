@@ -122,7 +122,7 @@ def tokenize(filename):
 
     except FileNotFoundError as error:
 
-        print('file not found!')
+        print('file not found!',error)
 
 if __name__ == '__main__':
 

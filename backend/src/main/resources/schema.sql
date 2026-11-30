@@ -12,6 +12,8 @@ CREATE table if NOT EXISTS algs (
     user_id VARCHAR(25),
     creation_time TIMESTAMP,
     last_updated TIMESTAMP,
+    name VARCHAR(25),
+    desc VARCHAR(100),
 
     FOREIGN KEY (user_id) REFERENCES users(id)
     

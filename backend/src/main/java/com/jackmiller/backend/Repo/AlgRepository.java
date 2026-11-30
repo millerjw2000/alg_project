@@ -6,7 +6,6 @@ import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.scheduling.config.Task;
 import org.springframework.stereotype.Repository;
 import org.springframework.jdbc.core.RowMapper;
 
@@ -33,6 +32,8 @@ public class AlgRepository {
             a.setUserId(rs.getString("user_id"));
             a.setCreationTime((rs.getTimestamp("creation_time").toLocalDateTime()));
             a.setLastUpdated((rs.getTimestamp("last_updated").toLocalDateTime()));
+            a.setName(rs.getString("name"));
+            a.setDescription(rs.getString("desc"));
 
             return a;
 
@@ -41,13 +42,15 @@ public class AlgRepository {
 
     public void enter(Alg alg) {
 
-        String query = "INSERT INTO " + tableName + " (id,user_id,creation_time,last_updated) " +
+        String query = "INSERT INTO " + tableName + " (id,user_id,creation_time,last_updated,name,desc) " +
         "VALUES (?,?,?,?,?,?)";
         template.update(query,
             alg.getId(),
             alg.getUserId(),
             alg.getCreationTime(),
-            alg.getLastUpdated()
+            alg.getLastUpdated(),
+            alg.getName(),
+            alg.getDescription()
         );
 
     }
