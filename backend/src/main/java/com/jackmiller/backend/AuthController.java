@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import com.jackmiller.backend.Repo.*;
 
-@CrossOrigin(origins = {"http://localhost:3000", "http://frontend-alb-127162849.us-east-1.elb.amazonaws.com"})
+@CrossOrigin(origins = {"http://localhost:3000"})
 @RestController
 public class AuthController {
 

@@ -3,11 +3,12 @@ package com.jackmiller.backend;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController
-@CrossOrigin(origins = {"http://localhost:3000", "http://frontend-alb-127162849.us-east-1.elb.amazonaws.com"})
+@CrossOrigin(origins = {"http://localhost:3000"})
 public class AlgController {
     
     @GetMapping("/api/test")
@@ -22,6 +23,8 @@ public class AlgController {
         String name = request.getName();
         String desc = request.getDesc();
 
+        // make sure contents arent nonsense i guess
+
         System.out.println(contents + name + desc);
 
         String id = GenerateId.generate(25);
@@ -30,6 +33,20 @@ public class AlgController {
 
         AlgService.writeAlg(id,contents);
 
+        // return a success/not success message
+
+    }
+
+    @GetMapping("/api/execute/id={id}")
+    public String executeAlgorithm(@PathVariable String id) {
+
+        // make sure we can find the file
+
+        //run it
+
+        //make sure it runs correctly, error if not. W/ correct type of error.
+
+        return "0";
     }
 
     
