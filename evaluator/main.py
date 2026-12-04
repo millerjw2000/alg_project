@@ -2,6 +2,7 @@ from tokenizer import *
 from parser import *
 from evaluator import *
 from data_reader import *
+import os
 
 import sys
 
@@ -25,7 +26,17 @@ def main():
         stats = {**away_stats, **home_stats}
 
         print('Tokenizing file . . .')
+
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+        filename = os.path.join(BASE_DIR, "alg_files", sys.argv[1])
         tokens = tokenize(filename)
+
+        
+
+        print("Working directory:", os.getcwd())
+        print("Looking for file:", os.path.abspath(filename))
+        print("File exists:", os.path.exists(filename))
 
         #print(tokens)
 

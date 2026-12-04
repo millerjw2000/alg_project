@@ -1,9 +1,13 @@
 import sqlite3
 import requests
 from urllib.parse import urlparse
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = BASE_DIR / "stats.db"
 
 def get_connection():
-    conn = sqlite3.connect('evaluator/stats.db')
+    conn = sqlite3.connect(DATABASE_PATH)
     return conn
 
 def get_data_from_db(pref,team_id):
