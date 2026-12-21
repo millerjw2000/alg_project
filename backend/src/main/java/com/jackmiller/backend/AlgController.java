@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jackmiller.backend.Repo.AlgRepository;
+import com.jackmiller.backend.Model.Alg;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import java.time.LocalDateTime;
+
+import org.springframework.security.core.Authentication;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000"})
@@ -34,37 +38,56 @@ public class AlgController {
     }
 
     @PostMapping("/enter")
-    public void enterAlgorithm(@RequestBody EnterAlgRequest request) {
+    public void enterAlgorithm(@RequestBody EnterAlgRequest request, Authentication auth) {
 
         String contents = request.getContents();
         String name = request.getName();
         String desc = request.getDesc();
 
+        String userId = (String) auth.getPrincipal();
+        System.out.println(userId);
         // make sure contents arent nonsense i guess
+        
         // check if it already exists in the db
+        if (algRepo.nameExists(userId,name)) {
+            throw new Error("name alr exists"); // improve this later lol
+        }
 
         System.out.println(contents + name + desc);
 
         String id = GenerateId.generate(25);
+        LocalDateTime now = LocalDateTime.now();
 
         // enter alg into db as well w/ matching id
 
+        Alg alg = new Alg(
+            id,
+            userId,
+            now,
+            now,
+            name,
+            desc
+        );
+
+        algRepo.enter(alg);
+        System.out.println("Algorithm " + name + " " + id + " entered in the db");
         algService.writeAlg(id,contents);
 
         // return a success/not success message
 
     }
 
-    @GetMapping("/execute")
+    @GetMapping("/execute") // TODO: CLEAN THIS ENTIRE ENDPOINT UP
     public String executeAlgorithm(@RequestBody RunAlgRequest request) {
 
         String id = request.getId();
         Integer awayId = request.getAwayId();
         Integer homeId = request.getHomeId();
         //run it
+        String output = "0";
 
         try {
-            String output = pythonService.executeAlg(id,awayId,homeId);
+            output = pythonService.executeAlg(id,awayId,homeId);
             System.out.println(output);
         } catch (Exception e) {
             System.out.println(e);
@@ -72,26 +95,65 @@ public class AlgController {
         
         //make sure it runs correctly, error if not. W/ correct type of error.
 
-        return "0";
+        return output;
     }
 
     @DeleteMapping("/delete/id={id}")
-    public void deleteAlgorithm(@PathVariable String id) {
+    public void deleteAlgorithm(@PathVariable String id, Authentication auth) {
+        
+        String userId = (String) auth.getPrincipal();
         // delete an algorithm
 
         // check if it exists
+        if (!algRepo.idExists(userId,id)) {
+            throw new Error("This alg doesn't exist or doesn't belong to this user!"); // yea improve this.
+        }
 
+        algRepo.delete(id);
+        // make sure alg belongs to user who is trying to delete it
+
+        // need to delete python file as well
         // delete if it does
     }
 
     @PutMapping("/update")
-    public void updateAlgorithm(@RequestBody EnterAlgRequest request) {
-        // update an existing algorithm
+    public void updateAlgorithm(@RequestBody UpdateAlgRequest request, Authentication auth) {
 
+        String userId = (String) auth.getPrincipal();
+        String id = request.getId();
+        String desc = request.getDesc();
+        String contents = request.getContents();
+        String name = request.getName();
+        // update an existing algorithm
+        if (!algRepo.idExists(userId,id)) {
+            throw new Error("This alg doesn't exist or doesn't belong to this user!"); // yea improve this.
+        }
         // check if it exists
 
+        LocalDateTime now = LocalDateTime.now();
+
+        Alg alg = new Alg(
+            id,
+            userId,
+            null,
+            now,
+            name,
+            desc
+        );
+
+        algRepo.update(alg);
         // update w new info
+        // make sure we update the python file as well
     }
 
-    
+    @GetMapping("/getAll")
+    public AlgResponse getAll(Authentication auth) {
+        
+        String userId = (String) auth.getPrincipal();
+        AlgResponse response = new AlgResponse();
+        response.setAlgorithms(algRepo.getAll(userId));
+        return response;
+
+    }
+
 }

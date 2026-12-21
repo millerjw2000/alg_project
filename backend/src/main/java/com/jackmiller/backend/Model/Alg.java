@@ -10,6 +10,19 @@ public class Alg {
     private LocalDateTime lastUpdated;
     private String name;
     private String description;
+
+    public Alg(String id,String userId, LocalDateTime creationTime, LocalDateTime lastUpdated, String name, String description){
+        this.id = id;
+        this.userId = userId;
+        this.creationTime = creationTime;
+        this.lastUpdated = lastUpdated;
+        this.name = name;
+        this.description = description;
+    }
+
+    public Alg() {
+
+    }
     
     public String getId() {
         return id;

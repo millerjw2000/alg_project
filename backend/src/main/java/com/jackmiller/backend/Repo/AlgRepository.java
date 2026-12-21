@@ -61,7 +61,7 @@ public class AlgRepository {
         return algs;
     }
 
-    public boolean exists(String userId, String name) {
+    public boolean nameExists(String userId, String name) {
 
         String query = "SELECT EXISTS (" +
                    "SELECT 1 FROM " + tableName +
@@ -70,7 +70,30 @@ public class AlgRepository {
 
         return Boolean.TRUE.equals(
             template.queryForObject(query, Boolean.class, userId, name)
-    );
+        );
+    }
+
+    public boolean idExists(String userId, String id) {
+
+        String query = "SELECT EXISTS (" +
+                   "SELECT 1 FROM " + tableName +
+                   " WHERE user_id = ? AND id = ?" +
+                   ")";
+
+        return Boolean.TRUE.equals(
+            template.queryForObject(query, Boolean.class, userId, id)
+        );
+    }
+
+    public void delete(String id) {
+        String query = "DELETE FROM " + tableName + " WHERE id = ?";
+        template.update(query, id);
+    }
+
+    public void update(Alg alg) {
+        String query = "UPDATE " + tableName +
+        " SET last_updated = ?,name = ?,desc = ? WHERE id = ?";
+        template.update(query,alg.getLastUpdated(),alg.getName(),alg.getDescription(),alg.getId());
     }
 
 }
