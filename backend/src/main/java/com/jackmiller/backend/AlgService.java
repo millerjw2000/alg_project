@@ -15,7 +15,7 @@ public class AlgService {
               .toAbsolutePath()
               .normalize();
 
-    public static String writeAlg(String id, String content) {
+    public String writeAlg(String id, String content) {
         
         try {
             Path fileName = directory.resolve(id + ".txt").normalize();

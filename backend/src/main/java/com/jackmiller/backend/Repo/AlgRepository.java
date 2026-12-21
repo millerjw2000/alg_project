@@ -61,4 +61,16 @@ public class AlgRepository {
         return algs;
     }
 
+    public boolean exists(String userId, String name) {
+
+        String query = "SELECT EXISTS (" +
+                   "SELECT 1 FROM " + tableName +
+                   " WHERE user_id = ? AND name = ?" +
+                   ")";
+
+        return Boolean.TRUE.equals(
+            template.queryForObject(query, Boolean.class, userId, name)
+    );
+    }
+
 }

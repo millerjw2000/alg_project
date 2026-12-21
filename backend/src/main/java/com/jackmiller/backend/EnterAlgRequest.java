@@ -1,6 +1,6 @@
 package com.jackmiller.backend;
 
-public class AlgRequest {
+public class EnterAlgRequest {
 
     private String name;
     private String desc;

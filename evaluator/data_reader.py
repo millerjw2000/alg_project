@@ -28,8 +28,7 @@ def get_data_from_db(pref,team_id):
         row = cursor.fetchone()
 
         if row is None:
-            print(f"No team found with ID {team_id}")
-            return
+            raise ValueError(f"No team found with ID {team_id}")
 
         column_names = [description[0] for description in cursor.description]
 

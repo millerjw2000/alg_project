@@ -10,7 +10,7 @@ def main():
 
     if len(sys.argv) < 4:
         print('Invalid command useage. /python main.py [filename] [awayteam id] [hometeam id]')
-        return 0 # i guess return 0 if execution fails
+        return 1
 
     filename = sys.argv[1]
     away_id = int(sys.argv[2])
@@ -59,12 +59,12 @@ def main():
 
                 print(f'{var}: {result[var]}')
 
-        return 1
+        return 0
 
     except Exception as e: # eventually support more specific exceptions
 
         print(f'Execution error: {e}')
-        return 0
+        return 1
 
 if __name__ == '__main__':
     sys.exit(main())
