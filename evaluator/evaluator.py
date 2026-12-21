@@ -313,7 +313,6 @@ def calc_med(arguments):
 
     if len(val_list) % 2 == 0:
 
-        
         return (val_list[int(len(val_list)/2)] + val_list[int(len(val_list)/2)-1]) / 2 # ugly ass line
 
     elif len(val_list) % 2 == 1:

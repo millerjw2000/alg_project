@@ -1,11 +1,13 @@
 package com.jackmiller.backend;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000"})
@@ -47,6 +49,24 @@ public class AlgController {
         //make sure it runs correctly, error if not. W/ correct type of error.
 
         return "0";
+    }
+
+    @DeleteMapping("/api/delete/id={id}")
+    public void deleteAlgorithm(@PathVariable String id) {
+        // delete an algorithm
+
+        // check if it exists
+
+        // delete if it does
+    }
+
+    @PutMapping("/api/update")
+    public void updateAlgorithm(@RequestBody AlgRequest request) {
+        // update an existing algorithm
+
+        // check if it exists
+
+        // update w new info
     }
 
     
