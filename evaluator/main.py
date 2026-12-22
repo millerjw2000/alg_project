@@ -18,7 +18,7 @@ def main():
     home_id = int(sys.argv[3])
 
     try:
-        print('Getting stats from db . . .')
+        #print('Getting stats from db . . .')
         away_stats = get_data_from_db('away',away_id)
         home_stats = get_data_from_db('home',home_id)
 
@@ -26,7 +26,7 @@ def main():
 
         stats = {**away_stats, **home_stats}
 
-        print('Tokenizing file . . .')
+        #print('Tokenizing file . . .')
 
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -35,21 +35,21 @@ def main():
 
         
 
-        print("Working directory:", os.getcwd())
-        print("Looking for file:", os.path.abspath(filename))
-        print("File exists:", os.path.exists(filename))
+        #print("Working directory:", os.getcwd())
+        #print("Looking for file:", os.path.abspath(filename))
+        #print("File exists:", os.path.exists(filename))
 
         #print(tokens)
 
         parser = Parser(tokens)
 
-        print('Parsing tokens . . .')
+        #print('Parsing tokens . . .')
         ast = parser.parse_program()
 
-        print('Evaluating AST tree . . .')
+        #print('Evaluating AST tree . . .')
         result,output = evaluate_program(ast,stats)
 
-        print('Finished.')
+        #print('Finished.')
 
         #print('Program variables:')
         results_dict = {}
@@ -72,7 +72,7 @@ def main():
             'output': output,
             'error': None
         }
-        print(response)
+        print(json.dumps(response,allow_nan=False))
         return 0
     
     except FileNotFoundError as e: # eventually support more specific exceptions
@@ -84,8 +84,9 @@ def main():
                 'output': '',
                 'error': 'File not found!'
             }
-            print(response)
+            print(json.dumps(response,allow_nan=False))
             return 1
+    
     except Exception as e: # eventually support more specific exceptions
 
         print(f'Execution error: {e}')
