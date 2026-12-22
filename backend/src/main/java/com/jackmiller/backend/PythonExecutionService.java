@@ -5,13 +5,14 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service 
 public class PythonExecutionService {
     
     private static final Path EVAL_DIR = Path.of("C:/Users/Jack/Desktop/algproj/alg_project/evaluator");
 
-    public String executeAlg(String filename, Integer awayId, Integer homeId) throws IOException, InterruptedException {
+    public RunAlgResponse executeAlg(String filename, Integer awayId, Integer homeId) throws IOException, InterruptedException {
 
         filename = filename + ".txt";
 
@@ -26,7 +27,7 @@ public class PythonExecutionService {
         builder.directory(EVAL_DIR.toFile());
         builder.redirectErrorStream(true);
         Process process = builder.start();
-        String output = new String(process.getInputStream().readAllBytes());
+        String jsonOutput = new String(process.getInputStream().readAllBytes());
 
         boolean finished = process.waitFor(60, TimeUnit.SECONDS);
 
@@ -36,9 +37,13 @@ public class PythonExecutionService {
         }
 
         if (process.exitValue() != 0) {
-            throw new RuntimeException("Python script execution failed: " + output);
+            throw new RuntimeException("Python script execution failed: " + jsonOutput);
         }
 
-        return output;
+        ObjectMapper mapper = new ObjectMapper();
+
+        RunAlgResponse response = mapper.readValue(jsonOutput, RunAlgResponse.class);
+
+        return response;
     }
 }

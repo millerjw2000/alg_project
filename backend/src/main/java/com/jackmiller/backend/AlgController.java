@@ -79,24 +79,24 @@ public class AlgController {
     }
 
     @GetMapping("/execute") // TODO: CLEAN THIS ENTIRE ENDPOINT UP
-    public String executeAlgorithm(@RequestBody RunAlgRequest request) {
+    public RunAlgResponse executeAlgorithm(@RequestBody RunAlgRequest request) {
 
         String id = request.getId();
         Integer awayId = request.getAwayId();
         Integer homeId = request.getHomeId();
         //run it
-        String output = "0";
 
         try {
-            output = pythonService.executeAlg(id,awayId,homeId);
-            System.out.println(output);
+            RunAlgResponse response = pythonService.executeAlg(id, awayId, homeId);
+            return response;
         } catch (Exception e) {
-            System.out.println(e);
+            return null;
         }
+        
         
         //make sure it runs correctly, error if not. W/ correct type of error.
 
-        return output;
+        
     }
 
     @DeleteMapping("/delete/id={id}")
