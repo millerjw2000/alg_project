@@ -13,6 +13,8 @@ public class PythonExecutionService {
 
     public String executeAlg(String filename, Integer awayId, Integer homeId) throws IOException, InterruptedException {
 
+        filename = filename + ".txt";
+
         ProcessBuilder builder = new ProcessBuilder(
             "python",
                         "main.py",

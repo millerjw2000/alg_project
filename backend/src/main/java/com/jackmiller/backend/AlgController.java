@@ -66,7 +66,8 @@ public class AlgController {
             now,
             now,
             name,
-            desc
+            desc,
+            contents
         );
 
         algRepo.enter(alg);
@@ -109,6 +110,7 @@ public class AlgController {
             throw new Error("This alg doesn't exist or doesn't belong to this user!"); // yea improve this.
         }
 
+        algService.deleteAlg(id);
         algRepo.delete(id);
         // make sure alg belongs to user who is trying to delete it
 
@@ -138,10 +140,13 @@ public class AlgController {
             null,
             now,
             name,
-            desc
+            desc,
+            contents
         );
 
+        algService.updateAlg(id, contents);
         algRepo.update(alg);
+
         // update w new info
         // make sure we update the python file as well
     }
@@ -152,6 +157,11 @@ public class AlgController {
         String userId = (String) auth.getPrincipal();
         AlgResponse response = new AlgResponse();
         response.setAlgorithms(algRepo.getAll(userId));
+        
+        for (Alg a : response.getAlgorithms()) { // does it make sense to read all the file contents or just do it invidually when requested
+            a.setContents(algService.readAlg(a.getId()));
+        }
+
         return response;
 
     }

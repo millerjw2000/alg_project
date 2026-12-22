@@ -10,20 +10,30 @@ public class Alg {
     private LocalDateTime lastUpdated;
     private String name;
     private String description;
+    private String contents;
 
-    public Alg(String id,String userId, LocalDateTime creationTime, LocalDateTime lastUpdated, String name, String description){
+    public Alg(String id,String userId, LocalDateTime creationTime, LocalDateTime lastUpdated, String name, String description, String contents){
         this.id = id;
         this.userId = userId;
         this.creationTime = creationTime;
         this.lastUpdated = lastUpdated;
         this.name = name;
         this.description = description;
+        this.contents = contents;
     }
 
     public Alg() {
 
     }
-    
+
+    public String getContents() {
+        return contents;
+    }
+
+    public void setContents(String contents) {
+        this.contents = contents;
+    }
+
     public String getId() {
         return id;
     }
