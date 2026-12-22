@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import java.time.LocalDateTime;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
 import org.springframework.security.core.Authentication;
 
 @RestController
@@ -38,27 +41,23 @@ public class AlgController {
     }
 
     @PostMapping("/enter")
-    public void enterAlgorithm(@RequestBody EnterAlgRequest request, Authentication auth) {
+    public ResponseEntity<AlgResponse> enterAlgorithm(@RequestBody EnterAlgRequest request, Authentication auth) {
 
         String contents = request.getContents();
         String name = request.getName();
         String desc = request.getDesc();
 
         String userId = (String) auth.getPrincipal();
-        System.out.println(userId);
+        
         // make sure contents arent nonsense i guess
         
         // check if it already exists in the db
         if (algRepo.nameExists(userId,name)) {
-            throw new Error("name alr exists"); // improve this later lol
+            throw new IllegalArgumentException("Algorithm name already exists");
         }
-
-        System.out.println(contents + name + desc);
 
         String id = GenerateId.generate(25);
         LocalDateTime now = LocalDateTime.now();
-
-        // enter alg into db as well w/ matching id
 
         Alg alg = new Alg(
             id,
@@ -70,67 +69,77 @@ public class AlgController {
             contents
         );
 
-        algRepo.enter(alg);
-        System.out.println("Algorithm " + name + " " + id + " entered in the db");
-        algService.writeAlg(id,contents);
+        String filePath = algService.writeAlg(id, contents);
 
-        // return a success/not success message
+        try {
+            algRepo.enter(alg);
+            System.out.println("Algorithm " + name + " (" + id + ") entered in the db");
+        } catch (Exception e) {
+            algService.deleteAlg(id);
+            throw e;
+        }
+
+        AlgResponse response = new AlgResponse();
+        response.setAlgorithms(algRepo.getAll(userId));
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
     }
 
-    @GetMapping("/execute") // TODO: CLEAN THIS ENTIRE ENDPOINT UP
-    public RunAlgResponse executeAlgorithm(@RequestBody RunAlgRequest request) {
+    @PostMapping("/execute") // TODO: CLEAN THIS ENTIRE ENDPOINT UP
+    public ResponseEntity<RunAlgResponse> executeAlgorithm(@RequestBody RunAlgRequest request) {
 
         String id = request.getId();
         Integer awayId = request.getAwayId();
         Integer homeId = request.getHomeId();
         //run it
 
+        System.out.println("Executing algorithm (" + id + ")");
         try {
             RunAlgResponse response = pythonService.executeAlg(id, awayId, homeId);
-            return response;
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
-            return null;
+            return null; // need to replace this w something
         }
-        
-        
-        //make sure it runs correctly, error if not. W/ correct type of error.
 
-        
     }
 
     @DeleteMapping("/delete/id={id}")
-    public void deleteAlgorithm(@PathVariable String id, Authentication auth) {
+    public ResponseEntity<AlgResponse> deleteAlgorithm(@PathVariable String id, Authentication auth) {
         
         String userId = (String) auth.getPrincipal();
         // delete an algorithm
 
         // check if it exists
         if (!algRepo.idExists(userId,id)) {
-            throw new Error("This alg doesn't exist or doesn't belong to this user!"); // yea improve this.
+            throw new IllegalAccessError("This alg doesn't exist or doesn't belong to this user!");
         }
 
+        System.out.println("Deleting algorithm (" + id + ")");
         algService.deleteAlg(id);
         algRepo.delete(id);
-        // make sure alg belongs to user who is trying to delete it
 
-        // need to delete python file as well
-        // delete if it does
+        AlgResponse response = new AlgResponse();
+        response.setAlgorithms(algRepo.getAll(userId));
+        return ResponseEntity.ok(response);
+
     }
 
     @PutMapping("/update")
-    public void updateAlgorithm(@RequestBody UpdateAlgRequest request, Authentication auth) {
+    public ResponseEntity<AlgResponse> updateAlgorithm(@RequestBody UpdateAlgRequest request, Authentication auth) {
 
         String userId = (String) auth.getPrincipal();
         String id = request.getId();
         String desc = request.getDesc();
         String contents = request.getContents();
         String name = request.getName();
-        // update an existing algorithm
+        
         if (!algRepo.idExists(userId,id)) {
-            throw new Error("This alg doesn't exist or doesn't belong to this user!"); // yea improve this.
+            throw new IllegalArgumentException("This alg doesn't exist or doesn't belong to this user!"); // yea improve this.
         }
-        // check if it exists
+
+        if (algRepo.nameExists(userId,name)) {
+            throw new IllegalArgumentException("Algorithm name already exists");
+        }
 
         LocalDateTime now = LocalDateTime.now();
 
@@ -144,25 +153,29 @@ public class AlgController {
             contents
         );
 
+        System.out.println("Updating algorithm " + name + " (" + id + ")");
         algService.updateAlg(id, contents);
         algRepo.update(alg);
 
-        // update w new info
-        // make sure we update the python file as well
+        AlgResponse response = new AlgResponse();
+        response.setAlgorithms(algRepo.getAll(userId));
+        return ResponseEntity.ok(response);
+
     }
 
     @GetMapping("/getAll")
-    public AlgResponse getAll(Authentication auth) {
+    public ResponseEntity<AlgResponse> getAll(Authentication auth) {
         
         String userId = (String) auth.getPrincipal();
         AlgResponse response = new AlgResponse();
         response.setAlgorithms(algRepo.getAll(userId));
         
+        System.out.println("Retrieving all algs for user " + userId);
         for (Alg a : response.getAlgorithms()) { // does it make sense to read all the file contents or just do it invidually when requested
             a.setContents(algService.readAlg(a.getId()));
         }
 
-        return response;
+        return ResponseEntity.ok(response);
 
     }
 
