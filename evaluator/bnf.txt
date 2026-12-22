@@ -3,6 +3,7 @@ program             ::= statement* EOF
 
 statement           ::= assignment
                    |    if_statement
+                   |    function_call SEMICOL
 
 assignment          ::= VAR ASSIGN expression SEMICOL
 
@@ -28,6 +29,7 @@ unary               ::= (PLUS | MINUS | NOT) unary
                         | primary
 
 primary             ::= NUM
+                        | STRING
                         | VAR
                         | function_call
                         | LPAR expression RPAR

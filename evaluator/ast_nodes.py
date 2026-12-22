@@ -38,3 +38,7 @@ class Variable:
 class FunctionCall:
     name: str
     arguments: list
+
+@dataclass
+class String:
+    value: str

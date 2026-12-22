@@ -46,9 +46,11 @@ def main():
         ast = parser.parse_program()
 
         print('Evaluating AST tree . . .')
-        result = evaluate_program(ast,stats)
+        result,output = evaluate_program(ast,stats)
 
         print('Finished.')
+
+        print('Program variables:')
         for var in result:
 
             if var in stats:
@@ -57,8 +59,10 @@ def main():
 
             else:
 
-                print(f'{var}: {result[var]}')
-
+                print(f'\t{var}: {result[var]}')
+        
+        print('Program output:')
+        print(output)
         return 0
 
     except Exception as e: # eventually support more specific exceptions

@@ -5,9 +5,10 @@ import math
 # make sure variable names are valid
 # improve documentation
 
-functions = ['avg','max','min','abs','pow','round','floor','ceil','sqrt','med']
+functions = ['avg','max','min','abs','pow','round','floor','ceil','sqrt','med','print']
 
 var_values = {}
+output = ''
 
 def evaluate_program(ast,stats):
 
@@ -18,7 +19,7 @@ def evaluate_program(ast,stats):
         #print(statement)
         evaluate_statement(statement)
         
-    return var_values
+    return var_values,output
 
 def evaluate_statement(statement):
     
@@ -29,6 +30,10 @@ def evaluate_statement(statement):
     elif isinstance(statement,IfStatement):
     
         evaluate_if(statement)
+
+    elif isinstance(statement,FunctionCall):
+
+        evaluate_function_call(statement)
 
 def evaluate_assignment(assignment_statement):
 
@@ -206,7 +211,9 @@ def evaluate_function_call(function_call):
         case 'floor':
             return calc_floor(arguments)
         case 'ceil':
-            return calc_ceil(arguments)       
+            return calc_ceil(arguments)
+        case 'print':
+            return print_func(arguments)       
 
 def calc_avg(arguments):
 
@@ -319,3 +326,27 @@ def calc_med(arguments):
 
         mid_index = int((len(val_list) + 1) / 2) - 1
         return val_list[mid_index]
+
+def print_func(arguments):
+
+    global output
+
+    if len(arguments) < 1:
+
+        output += '\n'
+        return
+
+    arg_list = []
+    for arg in arguments:
+
+        if isinstance(arg,String):
+
+            arg_list.append(str(arg.value))
+
+        else:
+
+            arg_list.append(str(evaluate_expression(arg)))
+
+    print_output = ' '.join(arg_list) + '\n'
+
+    output += print_output

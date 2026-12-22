@@ -92,6 +92,33 @@ def tokenize(filename):
 
                     number = contents[start:i]
                     output.append(('NUM', number))
+
+                elif char == '"':
+
+                    i += 1
+                    cl_counter += 1
+                    string_value = ""
+
+                    while i < len(contents) and contents[i] != '"':
+
+                        if contents[i] == '\n':
+                            ln_counter += 1
+                            cl_counter = 1
+                        else:
+                            cl_counter += 1
+
+                        string_value += contents[i]
+                        i += 1
+
+                    if i >= len(contents):
+                        raise ValueError(
+                            f"Unterminated string at line {ln_counter}, column {cl_counter}"
+                        )
+
+                    i += 1
+                    cl_counter += 1
+
+                    output.append(('STRING', string_value))
                 
                 elif char in '+-*/()=<>!,;':
 

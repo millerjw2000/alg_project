@@ -59,6 +59,16 @@ class Parser:
     def parse_statement(self):
 
         if self.current()[0] == 'VAR':
+
+            if self.tokens[self.pos + 1][0] == 'LPAR':
+
+                name = self.advance()[1]
+                function_call = self.parse_function_call(name)
+
+                self.expect('SEMICOL')
+
+                return function_call
+            
             return self.parse_assignment()
 
         elif self.current()[0] == 'IF':
@@ -169,6 +179,10 @@ class Parser:
         if token_type == 'NUM':
             self.advance()
             return Number(float(value))
+
+        elif token_type == 'STRING':
+            self.advance()
+            return String(value)
 
         elif token_type == 'VAR':
 
