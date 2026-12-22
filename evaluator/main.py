@@ -5,6 +5,7 @@ from data_reader import *
 import os
 
 import sys
+import json
 
 def main():
 
@@ -50,7 +51,8 @@ def main():
 
         print('Finished.')
 
-        print('Program variables:')
+        #print('Program variables:')
+        results_dict = {}
         for var in result:
 
             if var in stats:
@@ -59,15 +61,41 @@ def main():
 
             else:
 
-                print(f'\t{var}: {result[var]}')
+                #print(f'\t{var}: {result[var]}')
+                results_dict[var] = result[var]
         
-        print('Program output:')
-        print(output)
+        #print('Program output:')
+        #print(output)
+        response = {
+            'success': True,
+            'results': results_dict,
+            'output': output,
+            'error': None
+        }
+        print(response)
         return 0
-
+    
+    except FileNotFoundError as e: # eventually support more specific exceptions
+    
+            print(f'Execution error: {e}')
+            response = {
+                'success': False,
+                'results': None,
+                'output': '',
+                'error': 'File not found!'
+            }
+            print(response)
+            return 1
     except Exception as e: # eventually support more specific exceptions
 
         print(f'Execution error: {e}')
+        response = {
+            'success': False,
+            'results': None,
+            'output': '',
+            'error': str(e)
+        }
+        print(response)
         return 1
 
 if __name__ == '__main__':

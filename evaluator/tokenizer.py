@@ -27,129 +27,123 @@ def tokenize(filename):
 
     output = []
 
-    try:
+    with open(filename,'r') as file:
 
-        with open(filename,'r') as file:
+        contents = file.read()
 
-            contents = file.read()
+        ln_counter = 1
+        cl_counter = 1
 
-            ln_counter = 1
-            cl_counter = 1
+        i = 0
+        while i < len(contents):
+            char = contents[i]
 
-            i = 0
-            while i < len(contents):
-                char = contents[i]
+            if char.isspace():
 
-                if char.isspace():
+                if char == '\n':
 
-                    if char == '\n':
+                    ln_counter += 1
+                    cl_counter = 1
 
-                        ln_counter += 1
-                        cl_counter = 1
+                else:
 
-                    else:
+                    cl_counter += 1
 
-                        cl_counter += 1
+                i += 1
+
+            elif char.isalpha() or char == '_':
+
+                start = i
+
+                while i < len(contents) and (contents[i].isalnum() or contents[i] == '_'):
 
                     i += 1
-
-                elif char.isalpha() or char == '_':
-
-                    start = i
-
-                    while i < len(contents) and (contents[i].isalnum() or contents[i] == '_'):
-
-                        i += 1
-                        cl_counter += 1
+                    cl_counter += 1
                     
-                    identifier = contents[start:i]
+                identifier = contents[start:i]
                     
-                    if identifier.upper() in keywords:
-                        output.append((identifier.upper(),identifier))
-                    else:
-                        output.append(('VAR',identifier)) 
+                if identifier.upper() in keywords:
+                    output.append((identifier.upper(),identifier))
+                else:
+                    output.append(('VAR',identifier)) 
 
-                elif char.isdigit():
+            elif char.isdigit():
 
-                    start = i
+                start = i
+
+                while i < len(contents) and contents[i].isdigit():
+                    i += 1
+                    cl_counter += 1
+
+                if i < len(contents) and contents[i] == '.':
+                    i += 1
+                    cl_counter += 1
+
+                    if i >= len(contents) or not contents[i].isdigit():
+                        raise ValueError(
+                            f"Invalid number at line {ln_counter}, column {cl_counter}"
+                        )
 
                     while i < len(contents) and contents[i].isdigit():
                         i += 1
                         cl_counter += 1
 
-                    if i < len(contents) and contents[i] == '.':
-                        i += 1
-                        cl_counter += 1
+                number = contents[start:i]
+                output.append(('NUM', number))
 
-                        if i >= len(contents) or not contents[i].isdigit():
-                            raise ValueError(
-                                f"Invalid number at line {ln_counter}, column {cl_counter}"
-                            )
+            elif char == '"':
 
-                        while i < len(contents) and contents[i].isdigit():
-                            i += 1
-                            cl_counter += 1
+                i += 1
+                cl_counter += 1
+                string_value = ""
 
-                    number = contents[start:i]
-                    output.append(('NUM', number))
+                while i < len(contents) and contents[i] != '"':
 
-                elif char == '"':
-
-                    i += 1
-                    cl_counter += 1
-                    string_value = ""
-
-                    while i < len(contents) and contents[i] != '"':
-
-                        if contents[i] == '\n':
-                            ln_counter += 1
-                            cl_counter = 1
-                        else:
-                            cl_counter += 1
-
-                        string_value += contents[i]
-                        i += 1
-
-                    if i >= len(contents):
-                        raise ValueError(
-                            f"Unterminated string at line {ln_counter}, column {cl_counter}"
-                        )
-
-                    i += 1
-                    cl_counter += 1
-
-                    output.append(('STRING', string_value))
-                
-                elif char in '+-*/()=<>!,;':
-
-                    op = contents[i:i+2]
-
-                    if op in operators:
-                        output.append((operators[op], op))
-                        i += 2
-                        cl_counter += 2
-
-                    elif char in operators:
-                        output.append((operators[char], char))
-                        i += 1
-                        cl_counter += 1
-
+                    if contents[i] == '\n':
+                        ln_counter += 1
+                        cl_counter = 1
                     else:
-                        raise ValueError(f"Invalid char '{char}' at line {ln_counter}, column {cl_counter}")
+                        cl_counter += 1
+
+                    string_value += contents[i]
+                    i += 1
+
+                if i >= len(contents):
+                    raise ValueError(
+                        f"Unterminated string at line {ln_counter}, column {cl_counter}"
+                    )
+
+                i += 1
+                cl_counter += 1
+
+                output.append(('STRING', string_value))
+                
+            elif char in '+-*/()=<>!,;':
+
+                op = contents[i:i+2]
+
+                if op in operators:
+                    output.append((operators[op], op))
+                    i += 2
+                    cl_counter += 2
+
+                elif char in operators:
+                    output.append((operators[char], char))
+                    i += 1
+                    cl_counter += 1
 
                 else:
-
-                    # error for invalid character
                     raise ValueError(f"Invalid char '{char}' at line {ln_counter}, column {cl_counter}")
 
-            output.append(('EOF',None))
-            #print(output)
+            else:
 
-            return output
+                # error for invalid character
+                raise ValueError(f"Invalid char '{char}' at line {ln_counter}, column {cl_counter}")
 
-    except FileNotFoundError as error:
+        output.append(('EOF',None))
+        #print(output)
 
-        print('file not found!',error)
+        return output
 
 if __name__ == '__main__':
 
