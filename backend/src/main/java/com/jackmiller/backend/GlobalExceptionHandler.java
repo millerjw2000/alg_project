@@ -19,4 +19,13 @@ public class GlobalExceptionHandler {
         ErrorResponse response = new ErrorResponse("An unexpected server error occurred.");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
+
+    @ExceptionHandler(InterruptedException.class)
+    public ResponseEntity<ErrorResponse> handleInterruptedException(InterruptedException e) {
+        Thread.currentThread().interrupt();
+
+        ErrorResponse response = new ErrorResponse("Algorithm execution was interrupted.");
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+    }
+
 }

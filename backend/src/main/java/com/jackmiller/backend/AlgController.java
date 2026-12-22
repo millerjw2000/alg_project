@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 import org.springframework.http.HttpStatus;
@@ -86,7 +88,7 @@ public class AlgController {
     }
 
     @PostMapping("/execute") // TODO: CLEAN THIS ENTIRE ENDPOINT UP
-    public ResponseEntity<RunAlgResponse> executeAlgorithm(@RequestBody RunAlgRequest request) {
+    public ResponseEntity<RunAlgResponse> executeAlgorithm(@RequestBody RunAlgRequest request) throws IOException, InterruptedException{
 
         String id = request.getId();
         Integer awayId = request.getAwayId();
@@ -94,12 +96,11 @@ public class AlgController {
         //run it
 
         System.out.println("Executing algorithm (" + id + ")");
-        try {
-            RunAlgResponse response = pythonService.executeAlg(id, awayId, homeId);
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            return null; // need to replace this w something
-        }
+        
+        RunAlgResponse response = pythonService.executeAlg(id, awayId, homeId);
+
+        return ResponseEntity.ok(response);
+        
 
     }
 
@@ -111,7 +112,7 @@ public class AlgController {
 
         // check if it exists
         if (!algRepo.idExists(userId,id)) {
-            throw new IllegalAccessError("This alg doesn't exist or doesn't belong to this user!");
+            throw new IllegalArgumentException("This alg doesn't exist or doesn't belong to this user!");
         }
 
         System.out.println("Deleting algorithm (" + id + ")");
