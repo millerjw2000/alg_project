@@ -99,7 +99,6 @@ public class AlgController {
         RunAlgResponse response = pythonService.executeAlg(id, awayId, homeId);
 
         return ResponseEntity.ok(response);
-        
 
     }
 

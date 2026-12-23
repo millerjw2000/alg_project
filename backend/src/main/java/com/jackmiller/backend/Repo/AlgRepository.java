@@ -76,7 +76,7 @@ public class AlgRepository {
     public Alg findById(String id) {
 
         String query = "SELECT * FROM " + tableName +
-        "WHERE id= ?";
+        " WHERE id= ?";
         try { 
             Alg alg = template.queryForObject(query,this.mapper,id);
             return alg;
@@ -89,8 +89,8 @@ public class AlgRepository {
 
     public Alg findByName(String name, String userId) {
 
-        String query = "SECECT * FROM " + tableName +
-        "WHERE user_id = ? AND name = ?";
+        String query = "SELECT * FROM " + tableName +
+        " WHERE user_id = ? AND name = ?";
         try { 
             Alg alg = template.queryForObject(query,this.mapper,userId,name);
             return alg;
