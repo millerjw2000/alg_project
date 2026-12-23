@@ -73,6 +73,33 @@ public class AlgRepository {
         );
     }
 
+    public Alg findById(String id) {
+
+        String query = "SELECT * FROM " + tableName +
+        "WHERE id= ?";
+        try { 
+            Alg alg = template.queryForObject(query,this.mapper,id);
+            return alg;
+        } catch (Exception e) {
+            System.out.println(e.getLocalizedMessage());
+            return null;
+        }
+
+    }
+
+    public Alg findByName(String name, String userId) {
+
+        String query = "SECECT * FROM " + tableName +
+        "WHERE user_id = ? AND name = ?";
+        try { 
+            Alg alg = template.queryForObject(query,this.mapper,userId,name);
+            return alg;
+        } catch (Exception e) {
+            System.out.println(e.getLocalizedMessage());
+            return null;
+        }
+    }
+
     public boolean idExists(String userId, String id) {
 
         String query = "SELECT EXISTS (" +

@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
+import java.util.ArrayList;
+
 import java.io.IOException;
 import java.time.LocalDateTime;
 
@@ -51,8 +53,6 @@ public class AlgController {
 
         String userId = (String) auth.getPrincipal();
         
-        // make sure contents arent nonsense i guess
-        
         // check if it already exists in the db
         if (algRepo.nameExists(userId,name)) {
             throw new IllegalArgumentException("Algorithm name already exists");
@@ -71,7 +71,7 @@ public class AlgController {
             contents
         );
 
-        String filePath = algService.writeAlg(id, contents);
+        algService.writeAlg(id, contents);
 
         try {
             algRepo.enter(alg);
@@ -87,13 +87,12 @@ public class AlgController {
 
     }
 
-    @PostMapping("/execute") // TODO: CLEAN THIS ENTIRE ENDPOINT UP
+    @PostMapping("/execute")
     public ResponseEntity<RunAlgResponse> executeAlgorithm(@RequestBody RunAlgRequest request) throws IOException, InterruptedException{
 
         String id = request.getId();
         Integer awayId = request.getAwayId();
         Integer homeId = request.getHomeId();
-        //run it
 
         System.out.println("Executing algorithm (" + id + ")");
         
@@ -104,7 +103,7 @@ public class AlgController {
 
     }
 
-    @DeleteMapping("/delete/id={id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<AlgResponse> deleteAlgorithm(@PathVariable String id, Authentication auth) {
         
         String userId = (String) auth.getPrincipal();
@@ -139,7 +138,12 @@ public class AlgController {
         }
 
         if (algRepo.nameExists(userId,name)) {
-            throw new IllegalArgumentException("Algorithm name already exists");
+
+            Alg existingAlg = algRepo.findByName(name,userId);
+            if (!id.equals(existingAlg.getId())) {
+                throw new IllegalArgumentException("Algorithm name already exists");
+            }
+            
         }
 
         LocalDateTime now = LocalDateTime.now();
@@ -171,10 +175,29 @@ public class AlgController {
         AlgResponse response = new AlgResponse();
         response.setAlgorithms(algRepo.getAll(userId));
         
-        System.out.println("Retrieving all algs for user " + userId);
-        for (Alg a : response.getAlgorithms()) { // does it make sense to read all the file contents or just do it invidually when requested
-            a.setContents(algService.readAlg(a.getId()));
+        System.out.println("Retrieving all algorithms for user " + userId);
+
+        return ResponseEntity.ok(response);
+
+    }
+
+    @GetMapping("/get/{id}")
+    public ResponseEntity<AlgResponse> getAlgorthim(@PathVariable String id, Authentication auth) {
+
+        Alg alg = algRepo.findById(id);
+
+        if (alg == null) {
+            throw new IllegalArgumentException("Algorithm not found.");
         }
+
+        alg.setContents(algService.readAlg(id));
+
+        System.out.println("Retrieving algorithm (" + id + ")");
+        
+        AlgResponse response = new AlgResponse();
+        ArrayList<Alg> algs = new ArrayList<Alg>();
+        algs.add(alg);
+        response.setAlgorithms(algs);
 
         return ResponseEntity.ok(response);
 
