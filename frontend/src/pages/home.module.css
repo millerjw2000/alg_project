@@ -1,0 +1,23 @@
+.container {
+    background-color: rgb(183, 183, 226);
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    --right-section-width: 35%
+}
+
+.leftSection {
+    background-color: var(--background-color);
+    width: calc(100% - var(--right-section-width));
+}
+
+.rightSection {
+    background-color: var(--secondary-color);
+    width: var(--right-section-width);
+    display: flex;
+    justify-content: center;
+    padding-top: 5rem;
+}
