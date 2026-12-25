@@ -2,6 +2,7 @@ import styles from './dashboard.module.css'
 import { AlgList } from '../components/AlgList'
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react'
+import { TextEditor } from '../components/TextEditor';
 
 export function Dashboard() {
 
@@ -76,7 +77,11 @@ export function Dashboard() {
                     </div>
                 </div>
                 <div className={styles.middleSection}>
-                    {selectedAlg}
+                    <div className={styles.textEditor}>
+                        <TextEditor
+                            selectedAlg={selectedAlg}
+                        />
+                    </div>
                 </div>
                 <div className={styles.rightSection}>
                     <div className={styles.infoList}>

@@ -1,0 +1,29 @@
+.editorContainer {
+    border: 1px solid var(--border-color);
+    border-radius: .5rem;
+}
+
+.editorContainer :global(.cm-scroller) {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #555555 #222222;
+}
+
+.editorContainer :global(.cm-scroller::-webkit-scrollbar) {
+    width: 10px;
+    height: 10px;
+}
+
+.editorContainer :global(.cm-scroller::-webkit-scrollbar-track) {
+    background: #222222;
+}
+
+.editorContainer :global(.cm-scroller::-webkit-scrollbar-thumb) {
+    background: #555555;
+    border-radius: 5px;
+    border: 2px solid #222222;
+}
+
+.editorContainer :global(.cm-scroller::-webkit-scrollbar-thumb:hover) {
+    background: #777777;
+}

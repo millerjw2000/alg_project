@@ -33,10 +33,22 @@ main {
     height: 4rem;
 }
 
+.algList {
+    width: 100%;
+    margin: .75rem;
+    display: flex;
+    flex-direction: column;
+}
+
 .middleSection {
     background-color: var(--secondary-color);
     width: var(--center-width);
     flex-shrink: 0;
+}
+
+.textEditor {
+    height: 50%;
+    margin: 1rem;
 }
 
 .rightSection {
@@ -52,15 +64,9 @@ main {
     border-top: 1px solid var(--border-color);
 }
 
-.algList {
-    width: 100%;
-    margin: .75rem;
-    display: flex;
-    flex-direction: column;
-}
+
 
 .infoList {
-    background-color: red;
     width: 100%;
     margin: .75rem;
 }

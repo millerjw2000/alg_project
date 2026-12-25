@@ -14,6 +14,7 @@ valid operators
 )
 ==
 !=
+""
 
 assignment statement
 ---------------------
@@ -43,3 +44,4 @@ pow(x,y);    ~ Raises x to the power of y.
 sqrt(arg);   ~ Returns the square root of an argument.
 ceil(arg);   ~ Returns arg rounded up to the nearest integer.
 floor(arg);  ~ Returns arg rounded down to the nearest integer.
+print([args]); ~ Prints arguments to the output log.
