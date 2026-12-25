@@ -1,0 +1,43 @@
+h1 {
+    color: white;
+    margin: 0;
+    font-size: .7rem;
+    font-weight: 500;
+    margin-left: .3rem;
+    margin-bottom: .2rem;
+}
+
+.listItem {
+    list-style-type: none;
+    margin: 0;
+    font-size: .7rem;
+    color: white;
+    margin-left: 1rem;
+    border-radius: .5rem;
+    padding: .3rem;
+    padding-left: .3rem;
+    font-weight: 500;
+}
+
+.listItemSelected{
+    list-style-type: none;
+    margin: 0;
+    font-size: .7rem;
+    color: white;
+    margin-left: 1rem;
+    border-radius: .5rem;
+    padding: .3rem;
+    padding-left: .3rem;
+    font-weight: 500;
+    background-color: var(--highlight-color)
+}
+
+.listItem:hover {
+    background-color: var(--highlight-color);
+}
+
+.list {
+    margin: 0;
+    width: 100%;
+    padding: 0;
+}

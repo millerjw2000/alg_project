@@ -1,0 +1,66 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    --footbar-height: 2rem;
+    --topbar-height: 2rem;
+    --center-width: 45%;
+}
+
+.topbar {
+    background-color: var(--background-color);
+    width: 100%;
+    height: var(--topbar-height);
+    border-bottom: 1px solid var(--border-color);
+}
+
+main {
+    background-color: var(--background-color);
+    height: calc(100dvh - var(--footbar-height) - var(--topbar-height));
+    display: flex;
+    justify-content: space-between;
+}
+
+.leftSection {
+    background-color: var(--background-color);
+    flex: 1;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.leftSpacer {
+    border-bottom: 1px solid var(--border-color);
+    height: 4rem;
+}
+
+.middleSection {
+    background-color: var(--secondary-color);
+    width: var(--center-width);
+    flex-shrink: 0;
+}
+
+.rightSection {
+    background-color: var(--background-color);
+    flex: 1;
+    border-left: 1px solid var(--border-color);
+    display: flex;
+}
+
+.footbar {
+    background-color: var(--secondary-color);
+    height: var(--footbar-height);
+    border-top: 1px solid var(--border-color);
+}
+
+.algList {
+    width: 100%;
+    margin: .75rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.infoList {
+    background-color: red;
+    width: 100%;
+    margin: .75rem;
+}

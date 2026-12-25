@@ -20,4 +20,5 @@
     display: flex;
     justify-content: center;
     padding-top: 5rem;
+    border-left: 1px solid var(--border-color);
 }
