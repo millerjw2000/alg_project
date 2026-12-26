@@ -27,3 +27,77 @@
 .editorContainer :global(.cm-scroller::-webkit-scrollbar-thumb:hover) {
     background: #777777;
 }
+
+.title {
+    color: white;
+    font-size: .8rem;
+    display: flex;
+    align-items: center;
+    height: 2rem;
+    justify-content: space-between;
+}
+
+.title div {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+}
+
+.runButton {
+    border:none;
+    font-family: inherit;
+    background-color: rgb(47, 103, 204);
+    color: white;
+    height: 1.5rem;
+    width: 5rem;
+    border-radius: .25rem;
+}
+
+.runButton:hover {
+    background-color: rgb(37, 82, 170);
+}
+
+.smallIcon {
+    font-size: 1.2rem;
+    vertical-align: middle;
+    position: relative;
+    top: 1px;
+}
+
+.topInfo {
+    color: var(--tertiary-color);
+    font-size: .7rem;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .1rem;
+}
+
+.topInfo div {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+}
+
+.bottomInfo {
+    color: var(--tertiary-color);
+    font-size: .7rem;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: .1rem;
+}
+
+.bottomInfo div {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+}
+
+.saved {
+    color: rgb(157, 222, 185);
+}
+
+.unsaved {
+    color: rgb(255, 224, 131);
+}
