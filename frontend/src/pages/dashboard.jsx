@@ -3,6 +3,7 @@ import { AlgList } from '../components/AlgList'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { TextEditor } from '../components/TextEditor'
+import { Output } from '../components/Output'
 
 export function Dashboard() {
 
@@ -17,16 +18,53 @@ export function Dashboard() {
     const [loadingAlg, setLoadingAlg] = useState(false);
     const [algError, setAlgError] = useState(null);
 
+    const [executionResult, setExecutionResult] = useState(null)
+
+    const [test,setTest] = useState('test')
+
+    const runAlgorithm = async () => {
+        try {
+            const token = localStorage.getItem('token')
+
+            const response = await fetch('http://localhost:8080/api/execute', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    id: selectedAlg,
+                    awayId: 1,
+                    homeId: 2
+                })
+            })
+
+            if (!response.ok) {
+                throw new Error('Failed to execute algorithm.')
+            }
+
+            const data = await response.json()
+
+            setExecutionResult(data)
+
+        } catch (err) {
+            console.error(err)
+        }
+    }
+
     useEffect(() => {
+
+        setExecutionResult(null)
+
         if (!selectedAlg) {
-            setCurrentAlg(null);
+            setCurrentAlg(null)
             return;
         }
 
         const loadAlgorithm = async () => {
             
-            setLoadingAlg(true);
-            setAlgError(null);
+            setLoadingAlg(true)
+            setAlgError(null)
 
             try {
                 const token = localStorage.getItem('token');
@@ -42,17 +80,17 @@ export function Dashboard() {
                 );
 
                 if (!response.ok) {
-                    throw new Error('Failed to retrieve algorithm.');
+                    throw new Error('Failed to retrieve algorithm.')
                 }
 
-                const data = await response.json();
+                const data = await response.json()
 
-                setCurrentAlg(data.algorithms[0]);
+                setCurrentAlg(data.algorithms[0])
             } catch (err) {
-                setAlgError(err.message);
-                setCurrentAlg(null);
+                setAlgError(err.message)
+                setCurrentAlg(null)
             } finally {
-                setLoadingAlg(false);
+                setLoadingAlg(false)
             }
         };
 
@@ -129,12 +167,16 @@ export function Dashboard() {
                             currentAlg={currentAlg}
                             loading={loadingAlg}
                             error={algError}
+                            runAlg={runAlgorithm}
                         />
+                    </div>
+                    <div className={styles.outputSection}>
+                        <Output output={executionResult}/>
                     </div>
                 </div>
                 <div className={styles.rightSection}>
                     <div className={styles.infoList}>
-                        dsadsa
+                        infoList
                     </div>
                 </div>
                 

@@ -7,7 +7,7 @@ import { syntaxHighlightingStyle } from './syntaxHighlighting'
 import { syntaxHighlighting } from '@codemirror/language'
 import { GrFormNext, GrFormClock, GrFormCheckmark } from 'react-icons/gr'
 
-export function TextEditor({ selectedAlg, currentAlg, loading, error }) {
+export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg }) {
 
     const [code,setCode] = useState('')
     const [name,setName] = useState('')
@@ -63,7 +63,7 @@ export function TextEditor({ selectedAlg, currentAlg, loading, error }) {
         <> 
             <div className={styles.title}>
                 <div><GrFormNext className={styles.smallIcon}/>{name}</div>
-                <div><button className={styles.runButton}>Run</button></div>
+                <div><button className={styles.runButton} onClick={runAlg}>Run</button></div>
             </div>
             <div className={styles.topInfo}>
                 <div>Description: {desc}</div>

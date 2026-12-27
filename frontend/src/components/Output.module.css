@@ -1,0 +1,150 @@
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    color: var(--tertiary-color);
+    font-size: .8rem;
+}
+
+.topRow {
+    display: flex;
+    justify-content: space-between;
+}
+
+.outputTitle {
+    color: white;
+    margin: .25rem;
+    font-size: .75rem;
+}
+
+.successIcon {
+    background-color: rgb(22, 70, 46);
+    margin: .25rem;
+    color: rgb(157, 222, 185);
+    padding: .1rem;
+    padding-right: .2rem;
+    padding-left: .2rem;
+    border-radius: .2rem;
+    font-weight: 600;
+}
+
+.errorIcon {
+    background-color: rgb(85, 28, 22);
+    margin: .25rem;
+    color: rgb(249, 169, 154);
+    padding: .1rem;
+    padding-right: .2rem;
+    padding-left: .2rem;
+    border-radius: .2rem;
+    font-weight: 600;
+}
+
+.iconSpacer {
+    color: var(--tertiary-color);
+    background-color: var(--background-color);
+    margin: .25rem;
+    padding: .1rem;
+    padding-right: .2rem;
+    padding-left: .2rem;
+    border-radius: .2rem;
+    font-weight: 600;
+}
+
+.optionsRow {
+    display: flex;
+}
+
+.selectedOption {
+    color: var(--tertiary-color);
+    background-color: var(--background-color);
+    margin: .3rem;
+    font-size: .75rem;
+    padding: .1rem;
+    padding-right: .2rem;
+    padding-left: .2rem;
+    border-radius: .2rem;
+}
+
+.unselectedOption {
+    color: var(--tertiary-color);
+    margin: .3rem;
+    font-size: .75rem;
+    padding: .1rem;
+    padding-right: .2rem;
+    padding-left: .2rem;
+    border-radius: .2rem;
+}
+
+.unselectedOption:hover {
+    background-color: var(--background-color);
+}
+
+.mainContent {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    overflow: auto;
+}
+
+.textOutput {
+    width: 100%;
+    margin: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.textOutput pre {
+    margin: 0;
+}
+
+.outputLine {
+    display: flex;
+    padding: .1rem;
+}
+
+.lineNumber {
+    padding: .1rem;
+}
+
+.lineContent {
+    padding: .1rem;
+    padding-left: .3rem;
+    color: white;
+}
+
+.variableTable {
+    width: 100%;
+    margin: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.variableTable table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.variableTable th,
+.variableTable td {
+    margin: 0;
+    font-size: .75rem;
+    padding: .2rem;
+    padding-left: .2rem;
+}
+
+.variableTable th {
+    width: 50%;
+    border-bottom: 1px solid var(--border-color);
+    font-size: .75rem;
+}
+
+.leftTd {
+    border-right: 1px solid var(--border-color);
+}
+
+.variableTable tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}

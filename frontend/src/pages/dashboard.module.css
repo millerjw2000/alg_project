@@ -51,6 +51,13 @@ main {
     margin: 1rem;
 }
 
+.outputSection {
+    display: flex;
+    border-top: 1px solid var(--border-color);
+    margin-top: -2rem;
+    height: 15rem;
+}
+
 .rightSection {
     background-color: var(--background-color);
     flex: 1;
