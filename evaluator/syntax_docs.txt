@@ -23,9 +23,9 @@ assignment statement
 conditional statement
 ---------------------
 IF (conditional) THEN
-    (statement if true)
+    statement if true
 ELSE
-    (statement if false)
+    statement if false
 END;
 
 true / false

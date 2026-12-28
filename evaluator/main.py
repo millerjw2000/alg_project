@@ -77,7 +77,7 @@ def main():
     
     except FileNotFoundError as e: # eventually support more specific exceptions
     
-            print(f'Execution error: {e}')
+            #print(f'Execution error: {e}')
             response = {
                 'success': False,
                 'results': None,
@@ -85,19 +85,19 @@ def main():
                 'error': 'File not found!'
             }
             print(json.dumps(response,allow_nan=False))
-            return 1
+            return 0
     
     except Exception as e: # eventually support more specific exceptions
 
-        print(f'Execution error: {e}')
+        #print(f'Execution error: {e}')
         response = {
             'success': False,
             'results': None,
             'output': '',
             'error': str(e)
         }
-        print(response)
-        return 1
+        print(json.dumps(response,allow_nan=False))
+        return 0
 
 if __name__ == '__main__':
     sys.exit(main())

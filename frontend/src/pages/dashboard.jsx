@@ -22,11 +22,62 @@ export function Dashboard() {
 
     const [test,setTest] = useState('test')
 
-    const runAlgorithm = async () => {
+    const createAlgorithm = async (name, description) => {
+        const token = localStorage.getItem('token')
+
+        const response = await fetch('http://localhost:8080/api/enter', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                name: name,
+                desc: description,
+                contents: ''
+            })
+        })
+
+        if (!response.ok) {
+            throw new Error('Failed to create algorithm.')
+        }
+
+        const data = await response.json()
+
+        setAlgorithms(data.algorithms)
+
+        const createdAlg = data.algorithms.find(alg => alg.name === name)
+
+        if (createdAlg) {
+            setSelectedAlg(createdAlg.id)
+        }
+    }
+
+    const runAlgorithm = async (contents, onSaved) => {
         try {
             const token = localStorage.getItem('token')
 
-            const response = await fetch('http://localhost:8080/api/execute', {
+            const updateResponse = await fetch('http://localhost:8080/api/update', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    id: selectedAlg,
+                    name: currentAlg.name,
+                    desc: currentAlg.description,
+                    contents: contents
+                })
+            })
+
+            if (!updateResponse.ok) {
+                throw new Error('Failed to save algorithm.')
+            }
+
+            onSaved()
+
+            const executeResponse = await fetch('http://localhost:8080/api/execute', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -39,12 +90,11 @@ export function Dashboard() {
                 })
             })
 
-            if (!response.ok) {
+            if (!executeResponse.ok) {
                 throw new Error('Failed to execute algorithm.')
             }
 
-            const data = await response.json()
-
+            const data = await executeResponse.json()
             setExecutionResult(data)
 
         } catch (err) {
@@ -104,7 +154,7 @@ export function Dashboard() {
             const token = localStorage.getItem('token')
 
             if (!token) {
-                navigate('/login', {replace: true})
+                navigate('/', {replace: true})
                 return
             }
 
@@ -118,7 +168,7 @@ export function Dashboard() {
 
                 if (response.status === 401) {
                     localStorage.removeItem('token')
-                    navigate('/login', { replace: true })
+                    navigate('/', { replace: true })
                     return
                 }
 
@@ -142,10 +192,16 @@ export function Dashboard() {
 
     },[navigate])
 
+    const handleLogout = () => {
+        localStorage.removeItem('token')
+        navigate('/', { replace: true })
+    }   
+
     return (
         <div className={styles.container}>
             <div className={styles.topbar}>
-                topbar
+                <div>Custom Algorithm Creator</div>
+                <div className={styles.logout}><a onClick={handleLogout}>Sign out</a></div>
             </div>
             <main>
                 <div className={styles.leftSection}>
@@ -157,6 +213,7 @@ export function Dashboard() {
                             error={error}
                             setSelectedAlg={setSelectedAlg}
                             selectedAlg={selectedAlg}
+                            onCreate={createAlgorithm}
                         />
                     </div>
                 </div>

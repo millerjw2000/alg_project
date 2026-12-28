@@ -44,6 +44,7 @@
 }
 
 .runButton {
+    cursor: pointer;
     border:none;
     font-family: inherit;
     background-color: rgb(47, 103, 204);

@@ -63,7 +63,7 @@ export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg }) 
         <> 
             <div className={styles.title}>
                 <div><GrFormNext className={styles.smallIcon}/>{name}</div>
-                <div><button className={styles.runButton} onClick={runAlg}>Run</button></div>
+                <div><button className={styles.runButton} onClick={() => runAlg(code, () => setSaved(true))}>Run</button></div>
             </div>
             <div className={styles.topInfo}>
                 <div>Description: {desc}</div>

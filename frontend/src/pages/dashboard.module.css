@@ -11,6 +11,20 @@
     width: 100%;
     height: var(--topbar-height);
     border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size: .75rem;
+}
+
+.topbar div {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.logout a{
+    cursor: pointer;
 }
 
 main {
@@ -34,8 +48,9 @@ main {
 }
 
 .algList {
-    width: 100%;
-    margin: .75rem;
+    flex: 1;
+    min-width: 0;
+    margin: .75rem 0;
     display: flex;
     flex-direction: column;
 }

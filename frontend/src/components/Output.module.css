@@ -66,6 +66,7 @@
     padding-right: .2rem;
     padding-left: .2rem;
     border-radius: .2rem;
+    cursor: pointer;
 }
 
 .unselectedOption {
@@ -76,6 +77,7 @@
     padding-right: .2rem;
     padding-left: .2rem;
     border-radius: .2rem;
+    cursor: pointer;
 }
 
 .unselectedOption:hover {
@@ -84,15 +86,25 @@
 
 .mainContent {
     display: flex;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     width: 100%;
-    overflow: auto;
+    overflow: hidden;
 }
 
-.textOutput {
+.textOutput,
+.variableTable {
     width: 100%;
+    min-width: 0;
+    min-height: 0;
     margin: 1rem;
     border: 1px solid var(--border-color);
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #555555 #222222;
 }
 
 .textOutput pre {
@@ -112,12 +124,6 @@
     padding: .1rem;
     padding-left: .3rem;
     color: white;
-}
-
-.variableTable {
-    width: 100%;
-    margin: 1rem;
-    border: 1px solid var(--border-color);
 }
 
 .variableTable table {
@@ -147,4 +153,27 @@
 
 .variableTable tbody tr {
     border-bottom: 1px solid var(--border-color);
+}
+
+.textOutput::-webkit-scrollbar,
+.variableTable::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.textOutput::-webkit-scrollbar-track,
+.variableTable::-webkit-scrollbar-track {
+    background: #222222;
+}
+
+.textOutput::-webkit-scrollbar-thumb,
+.variableTable::-webkit-scrollbar-thumb {
+    background: #555555;
+    border-radius: 5px;
+    border: 2px solid #222222;
+}
+
+.textOutput::-webkit-scrollbar-thumb:hover,
+.variableTable::-webkit-scrollbar-thumb:hover {
+    background: #777777;
 }

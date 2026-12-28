@@ -8,8 +8,10 @@
   --secondary-color:rgb(27, 27, 27);
   --tertiary-color:rgb(160, 158, 158);
   --highlight-color: rgb(48, 48, 48);
+  --secondary-highlight-color: rgb(36, 36, 36);
   --text-color: white;
   --border-color: rgb(48, 48, 48);
+  --dark-blue: #2563eb
 }
 
 html, body, #root {
