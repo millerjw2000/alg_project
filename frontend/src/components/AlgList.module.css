@@ -217,3 +217,120 @@ h1 {
     color: rgb(249, 169, 154);
     font-size: .7rem;
 }
+
+.algorithmRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+}
+
+.algorithmName {
+    flex: 1;
+    min-width: 0;
+    padding: .3rem;
+    border: none;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-size: .7rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menuWrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .2rem;
+    border: none;
+    border-radius: .2rem;
+    background: transparent;
+    color: var(--tertiary-color);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.menuButton:hover {
+    background-color: var(--highlight-color);
+}
+
+.dropdown {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    right: 0;
+    min-width: 7rem;
+    padding: .25rem;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: .35rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+}
+
+.menuItem {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    width: 100%;
+    padding: .45rem .6rem;
+    border: none;
+    border-radius: .2rem;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-size: .75rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menuItem svg {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.menuItem:hover:not(:disabled) {
+    background-color: var(--secondary-highlight-color);
+}
+
+.menuItem:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.deleteItem {
+    color: rgb(249, 130, 130);
+}
+
+.deleteItem:hover {
+    background-color: rgba(220, 60, 60, .15);
+}
+
+.renameForm {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+}
+
+.renameForm input {
+    width: 100%;
+    min-width: 0;
+    padding: .3rem;
+    border: 1px solid var(--dark-blue);
+    border-radius: .2rem;
+    outline: none;
+    background-color: var(--background-color);
+    color: white;
+    font: inherit;
+    font-size: .7rem;
+}

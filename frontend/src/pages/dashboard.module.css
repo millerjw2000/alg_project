@@ -3,7 +3,7 @@
     flex-direction: column;
     --footbar-height: 2rem;
     --topbar-height: 2rem;
-    --center-width: 45%;
+    --center-width: 55%;
 }
 
 .topbar {

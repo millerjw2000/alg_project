@@ -22,6 +22,90 @@ export function Dashboard() {
 
     const [test,setTest] = useState('test')
 
+    const renameAlgorithm = async (id, newName) => {
+        const token = localStorage.getItem('token')
+
+        // Retrieve the existing algorithm and its contents
+        const getResponse = await fetch(
+            `http://localhost:8080/api/get/${id}`,
+            {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            }
+        )
+
+        if (!getResponse.ok) {
+            throw new Error('Failed to retrieve algorithm.')
+        }
+
+        const getData = await getResponse.json()
+        const alg = getData.algorithms[0]
+
+        // Update the algorithm while preserving its contents
+        const updateResponse = await fetch(
+            'http://localhost:8080/api/update',
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    id: id,
+                    name: newName,
+                    desc: alg.description,
+                    contents: alg.contents
+                })
+            }
+        )
+
+        if (!updateResponse.ok) {
+            const errorData = await updateResponse.json()
+            throw new Error(errorData.message || 'Failed to rename algorithm.')
+        }
+
+        const updateData = await updateResponse.json()
+
+        setAlgorithms(updateData.algorithms)
+
+        // Refresh the selected algorithm's metadata if necessary
+        if (selectedAlg === id) {
+            setCurrentAlg(prev => ({
+                ...prev,
+                name: newName
+            }))
+        }
+    }
+
+    const deleteAlgorithm = async (id) => {
+        const token = localStorage.getItem('token')
+
+        const response = await fetch(
+            `http://localhost:8080/api/delete/${id}`,
+            {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            }
+        )
+
+        if (!response.ok) {
+            throw new Error('Failed to delete algorithm.')
+        }
+
+        const data = await response.json()
+
+        setAlgorithms(data.algorithms)
+
+        if (selectedAlg === id) {
+            setSelectedAlg(null)
+            setExecutionResult(null)
+        }
+    }
+
     const createAlgorithm = async (name, description) => {
         const token = localStorage.getItem('token')
 
@@ -214,6 +298,8 @@ export function Dashboard() {
                             setSelectedAlg={setSelectedAlg}
                             selectedAlg={selectedAlg}
                             onCreate={createAlgorithm}
+                            onRename={renameAlgorithm}
+                            onDelete={deleteAlgorithm}
                         />
                     </div>
                 </div>
