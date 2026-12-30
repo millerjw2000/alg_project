@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { TextEditor } from '../components/TextEditor'
 import { Output } from '../components/Output'
+import { InfoList } from '../components/InfoList'
 
 export function Dashboard() {
 
@@ -319,7 +320,7 @@ export function Dashboard() {
                 </div>
                 <div className={styles.rightSection}>
                     <div className={styles.infoList}>
-                        infoList
+                        <InfoList/>
                     </div>
                 </div>
                 

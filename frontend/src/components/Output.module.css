@@ -126,6 +126,12 @@
     color: white;
 }
 
+.errorLineContent {
+    padding: .1rem;
+    padding-left: .3rem;
+    color: rgb(155, 46, 34);
+}
+
 .variableTable table {
     width: 100%;
     margin: 0;

@@ -32,6 +32,7 @@ main {
     height: calc(100dvh - var(--footbar-height) - var(--topbar-height));
     display: flex;
     justify-content: space-between;
+    min-height: 0;
 }
 
 .leftSection {
@@ -76,8 +77,11 @@ main {
 .rightSection {
     background-color: var(--background-color);
     flex: 1;
+    min-height: 0;
+    min-width: 0;
     border-left: 1px solid var(--border-color);
     display: flex;
+    flex-direction: column;
 }
 
 .footbar {
@@ -86,9 +90,11 @@ main {
     border-top: 1px solid var(--border-color);
 }
 
-
-
 .infoList {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
     width: 100%;
-    margin: .75rem;
 }

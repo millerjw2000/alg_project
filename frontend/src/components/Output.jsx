@@ -6,6 +6,7 @@ export function Output({ output }) {
     const variables = output?.results ?? {}
     const textOutput = output?.output ?? ''
     const success = output?.success ?? null
+    const error = output?.error ?? ''
 
     const [selectedOption,setSelectedOption] = useState('variableTable')
 
@@ -34,17 +35,21 @@ export function Output({ output }) {
                         {/* <pre className={styles.outputContent}>
                             {textOutput || ''}
                         </pre> */}
-
-                        {(textOutput || '').split('\n').map((line, index) => (
-                            <div className={styles.outputLine} key={index}>
-                                <pre className={styles.lineNumber}>
-                                    {index + 1}
-                                </pre>
-                                <pre className={styles.lineContent}>
-                                    {line || ' '}
-                                </pre>
-                            </div>
-                         ))}
+                        {success === false ? (<pre className={styles.errorLineContent}>{error}</pre>) : 
+                        (
+                            <>
+                                {(textOutput || '').split('\n').map((line, index) => (
+                                    <div className={styles.outputLine} key={index}>
+                                        <pre className={styles.lineNumber}>
+                                            {index + 1}
+                                        </pre>
+                                        <pre className={styles.lineContent}>
+                                            {line || ' '}
+                                        </pre>
+                                    </div>
+                                ))}
+                            </>
+                        )}     
                     </div>
                 ) : selectedOption === 'variableTable' ? (
                     <div className={styles.variableTable}>

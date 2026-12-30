@@ -1,3 +1,11 @@
-print("hello world!");
-test4 = 5;
-print(test4);
+print(avg(HOME_POINTS,AWAY_POINTS));
+
+print("home team points per game:",HOME_POINTS / HOME_GAMES_PLAYED);
+
+IF HOME_POINTS > AWAY_POINTS THEN
+  print("HOME HAS SCORED MORE POINTS");
+ELSE
+  print("AWAY HAS SCORED MORE POINTS");
+END;
+
+print(5);
