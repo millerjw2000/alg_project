@@ -1,6 +1,14 @@
 export const stats = [
     // General
     {
+        name: 'AWAY_TEAM_NAME',
+        description: 'Name of the away team'
+    },
+    {
+        name: 'HOME_TEAM_NAME',
+        description: 'Name of the home team'
+    },
+    {
         name: 'AWAY_GAMES_PLAYED',
         description: 'Total games played by the away team'
     },

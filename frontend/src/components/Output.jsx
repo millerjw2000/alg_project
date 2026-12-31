@@ -25,6 +25,7 @@ export function Output({ output }) {
             <div className={styles.optionsRow}>
                 {selectedOption === 'textOutput' ? (<div className={styles.selectedOption}>Text output</div>) : (<div className={styles.unselectedOption} onClick={(e)=>setSelectedOption('textOutput')}>Text output</div>)}
                 {selectedOption === 'variableTable' ? (<div className={styles.selectedOption}>Variable table</div>) : (<div className={styles.unselectedOption} onClick={(e)=>setSelectedOption('variableTable')}>Variable table</div>)}
+                {selectedOption === 'split' ? (<div className={styles.selectedOption}>Split</div>) : (<div className={styles.unselectedOption} onClick={(e)=>setSelectedOption('split')}>Split</div>)}
             </div>
             
             
@@ -69,6 +70,46 @@ export function Output({ output }) {
                                 ))}
                             </tbody>
                         </table>
+                    </div>
+                ) : (selectedOption === 'split') ? (
+                    <div className={styles.splitView}>
+
+                        <div className={styles.splitPanel}>
+                            <div className={styles.textOutput}>
+                                {success === false ? (
+                                    <pre className={styles.errorLineContent}>{error}</pre>
+                                ) : (
+                                    (textOutput || '').split('\n').map((line, index) => (
+                                        <div className={styles.outputLine} key={index}>
+                                            <pre className={styles.lineNumber}>{index + 1}</pre>
+                                            <pre className={styles.lineContent}>{line || ' '}</pre>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </div>
+                        
+                        <div className={styles.splitPanel}>
+                            <div className={styles.variableTable}>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th className={styles.leftTd}>Name</th>
+                                            <th>Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {Object.entries(variables).map(([name, value]) => (
+                                            <tr key={name}>
+                                                <td className={styles.leftTd}>{name}</td>
+                                                <td>{String(value)}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
                     </div>
                 ) : <></>}
             </div>

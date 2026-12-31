@@ -102,3 +102,62 @@
 .unsaved {
     color: rgb(255, 224, 131);
 }
+
+.description {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    min-width: 0;
+    height: 1rem;
+}
+
+.descriptionForm {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    height: 100%;
+    min-width: 0;
+}
+
+.descriptionForm span {
+    flex-shrink: 0;
+}
+
+.descriptionForm input {
+    width: 10rem;
+    height: 100%;
+    min-width: 0;
+    padding: .2rem .3rem;
+    border: 1px solid var(--dark-blue);
+    border-radius: .2rem;
+    outline: none;
+    background-color: var(--background-color);
+    color: var(--tertiary-color);
+    font-family: inherit;
+    font-size: .7rem;
+    line-height: normal;
+}
+
+.editDescButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.2rem;
+    width: 1.2rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--tertiary-color);
+    cursor: pointer;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.editDescButton:hover {
+    color: white;
+}
+
+.descError {
+    color: #e57373;
+    font-size: .7rem;
+}

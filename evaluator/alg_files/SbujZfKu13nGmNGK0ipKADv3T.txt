@@ -9,3 +9,5 @@ ELSE
 END;
 
 print(5);
+
+x = HOME_POINTS;

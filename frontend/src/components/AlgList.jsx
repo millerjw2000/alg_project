@@ -120,7 +120,7 @@ export function AlgList({
         <div className={styles.container}>
             <div className={styles.listSection}>
                 <div className={styles.listHeader}>
-                    <h1>ALGORITHMS</h1>
+                    <h1>YOUR ALGORITHMS</h1>
                 </div>
 
                 <div className={styles.listContainer}>
@@ -270,7 +270,7 @@ export function AlgList({
 
                             <div className={styles.entry}>
                                 <label htmlFor="algDescription">
-                                    Description (optional)
+                                    Description (optional)*
                                 </label>
                                 <textarea
                                     id="algDescription"

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { TextEditor } from '../components/TextEditor'
 import { Output } from '../components/Output'
 import { InfoList } from '../components/InfoList'
+import { GrGithub } from "react-icons/gr";
 
 export function Dashboard() {
 
@@ -22,6 +23,37 @@ export function Dashboard() {
     const [executionResult, setExecutionResult] = useState(null)
 
     const [test,setTest] = useState('test')
+
+    const updateDescription = async (id, description, contents) => {
+
+        const token = localStorage.getItem('token')
+
+        const response = await fetch('http://localhost:8080/api/update', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                id,
+                name: currentAlg.name,
+                desc: description,
+                contents
+            })
+        })
+
+        if (!response.ok) {
+            throw new Error('Failed to update description.')
+        }
+
+        const data = await response.json()
+
+        setAlgorithms(data.algorithms)
+        setCurrentAlg(prev => ({
+            ...prev,
+            description
+        }))
+    }
 
     const renameAlgorithm = async (id, newName) => {
         const token = localStorage.getItem('token')
@@ -312,6 +344,7 @@ export function Dashboard() {
                             loading={loadingAlg}
                             error={algError}
                             runAlg={runAlgorithm}
+                            updateDescription={updateDescription}
                         />
                     </div>
                     <div className={styles.outputSection}>
@@ -326,7 +359,8 @@ export function Dashboard() {
                 
             </main>
             <div className={styles.footbar}>
-                footbar
+                <a href='https://github.com/millerjw2000/alg_project' target='_blank'><GrGithub/></a>
+                <p>(c) 2026 Jack Miller</p>
             </div>
         </div>
     )

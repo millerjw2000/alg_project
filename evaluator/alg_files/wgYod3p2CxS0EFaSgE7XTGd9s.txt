@@ -1,4 +1,4 @@
 print("Hellod worlddsadsadsadsa!");
-test2 = 4 + home_blocks;
+test2 = 4 + HOME_BLOCKS;
 test = 5;
-print(HOME_TEAM_NAME);
+print(HOME_TEAM_NAME,"@",AWAY_TEAM_NAME);

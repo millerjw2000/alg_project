@@ -5,17 +5,56 @@ import { editorTheme } from './editorTheme'
 import { customLanguage } from './language'
 import { syntaxHighlightingStyle } from './syntaxHighlighting'
 import { syntaxHighlighting } from '@codemirror/language'
-import { GrFormNext, GrFormClock, GrFormCheckmark } from 'react-icons/gr'
+import { GrFormNext, GrFormClock, GrFormCheckmark, GrFormEdit } from 'react-icons/gr'
 
-export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg }) {
+export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg, updateDescription }) {
 
     const [code,setCode] = useState('')
     const [name,setName] = useState('')
     const [desc,setDesc] = useState('')
     const [lastUpdated,setLastUpdated] = useState('')
     const [creationTime,setCreationTime] = useState('')
-
+    const [editingDesc, setEditingDesc] = useState(false)
+    const [newDesc, setNewDesc] = useState('')
+    const [updatingDesc, setUpdatingDesc] = useState(false)
+    const [descError, setDescError] = useState(null)
     const [saved,setSaved] = useState(true)
+
+    const startEditDesc = () => {
+        setNewDesc(desc)
+        setEditingDesc(true)
+        setDescError(null)
+    }
+
+    const cancelEditDesc = () => {
+        setEditingDesc(false)
+        setNewDesc('')
+        setDescError(null)
+    }
+
+    const handleUpdateDesc = async (e) => {
+        e.preventDefault()
+
+        const trimmedDesc = newDesc.trim()
+
+        if (trimmedDesc === desc) {
+            cancelEditDesc()
+            return
+        }
+
+        setUpdatingDesc(true)
+        setDescError(null)
+
+        try {
+            await updateDescription(currentAlg.id, trimmedDesc, code)
+            setDesc(trimmedDesc)
+            cancelEditDesc()
+        } catch (err) {
+            setDescError(err.message)
+        } finally {
+            setUpdatingDesc(false)
+        }
+    }
 
     const formatDate = (dateString) => {
 
@@ -66,8 +105,55 @@ export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg }) 
                 <div><button className={styles.runButton} onClick={() => runAlg(code, () => setSaved(true))}>Run</button></div>
             </div>
             <div className={styles.topInfo}>
-                <div>Description: {desc}</div>
-                <div><GrFormClock className={styles.smallIcon}/>Created: {formatDate(creationTime)}</div>
+                
+                <div className={styles.description}>
+                    {editingDesc ? (
+                        <form
+                            className={styles.descriptionForm}
+                            onSubmit={handleUpdateDesc}
+                            onBlur={(e) => {
+                                if (!e.currentTarget.contains(e.relatedTarget)) {
+                                    cancelEditDesc()
+                                }
+                            }}
+                        >
+                            <span>Description:</span>
+
+                            <input
+                                type="text"
+                                value={newDesc}
+                                onChange={(e) => setNewDesc(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Escape') {
+                                        cancelEditDesc()
+                                    }
+                                }}
+                                autoFocus
+                                disabled={updatingDesc}
+                            />
+                        </form>
+                    ) : (
+                        <>
+                            <span>Description: {desc}</span>
+
+                            <button
+                                type="button"
+                                onClick={startEditDesc}
+                                className={styles.editDescButton}
+                            >
+                                <GrFormEdit />
+                            </button>
+                        </>
+                    )}
+
+                    {descError && (
+                        <span className={styles.descError}>{descError}</span>
+                    )}
+                </div>
+                
+                <div>
+                    <GrFormClock className={styles.smallIcon}/>Created: {formatDate(creationTime)}
+                </div>
             </div>
             <div className={styles.editorContainer}>
                 <CodeMirror

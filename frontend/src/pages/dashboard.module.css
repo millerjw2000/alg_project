@@ -88,6 +88,22 @@ main {
     background-color: var(--secondary-color);
     height: var(--footbar-height);
     border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footbar a {
+    background: none;
+    border: none;
+    color: white;
+    margin-left: 1rem;
+}
+
+.footbar p {
+    color: var(--tertiary-color);
+    margin-right: 1rem;
+    font-size: .75rem;
 }
 
 .infoList {
