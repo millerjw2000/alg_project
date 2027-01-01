@@ -170,9 +170,11 @@ export function Dashboard() {
         }
     }
 
-    const runAlgorithm = async (contents, onSaved) => {
+    const runAlgorithm = async (contents, onSaved, awayId, homeId) => {
         try {
             const token = localStorage.getItem('token')
+
+            console.log(awayId)
 
             const updateResponse = await fetch('http://localhost:8080/api/update', {
                 method: 'PUT',
@@ -202,8 +204,8 @@ export function Dashboard() {
                 },
                 body: JSON.stringify({
                     id: selectedAlg,
-                    awayId: 1,
-                    homeId: 2
+                    awayId: awayId,
+                    homeId: homeId
                 })
             })
 

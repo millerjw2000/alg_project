@@ -6,6 +6,7 @@ import { customLanguage } from './language'
 import { syntaxHighlightingStyle } from './syntaxHighlighting'
 import { syntaxHighlighting } from '@codemirror/language'
 import { GrFormNext, GrFormClock, GrFormCheckmark, GrFormEdit } from 'react-icons/gr'
+import { TeamDropdown } from './TeamDropdown'
 
 export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg, updateDescription }) {
 
@@ -19,6 +20,8 @@ export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg, up
     const [updatingDesc, setUpdatingDesc] = useState(false)
     const [descError, setDescError] = useState(null)
     const [saved,setSaved] = useState(true)
+    const [awayId,setAwayId] = useState(1)
+    const [homeId,setHomeId] = useState(2)
 
     const startEditDesc = () => {
         setNewDesc(desc)
@@ -101,8 +104,35 @@ export function TextEditor({ selectedAlg, currentAlg, loading, error, runAlg, up
     return(
         <> 
             <div className={styles.title}>
-                <div><GrFormNext className={styles.smallIcon}/>{name}</div>
-                <div><button className={styles.runButton} onClick={() => runAlg(code, () => setSaved(true))}>Run</button></div>
+                <div className={styles.editorName}>
+                    <GrFormNext className={styles.smallIcon}/>
+                    {name}
+                </div>
+
+                <div className={styles.teamDropdown}>
+                    <TeamDropdown
+                        teamId={awayId}
+                        setTeamId={setAwayId}
+                        label="Away"
+                    />
+                </div>
+
+                <div className={styles.teamDropdown}>
+                    <TeamDropdown
+                        teamId={homeId}
+                        setTeamId={setHomeId}
+                        label="Home"
+                    />
+                </div>   
+
+                <div className={styles.runButtonContainer}>
+                    <button
+                        className={styles.runButton}
+                        onClick={() => runAlg(code, () => setSaved(true), awayId, homeId)}
+                    >
+                        Run
+                    </button>
+                </div>
             </div>
             <div className={styles.topInfo}>
                 

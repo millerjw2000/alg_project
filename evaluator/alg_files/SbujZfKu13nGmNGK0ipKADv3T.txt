@@ -1,6 +1,9 @@
-print(avg(HOME_POINTS,AWAY_POINTS));
+print(HOME_TEAM_NAME, AWAY_TEAM_NAME);
 
-print("home team points per game:",HOME_POINTS / HOME_GAMES_PLAYED);
+print("home team points per game:");
+
+y = round(HOME_POINTS / HOME_GAMES_PLAYED,2);
+print(round(1.20304,2));
 
 IF HOME_POINTS > AWAY_POINTS THEN
   print("HOME HAS SCORED MORE POINTS");

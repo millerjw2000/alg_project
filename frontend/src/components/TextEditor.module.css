@@ -31,25 +31,43 @@
 .title {
     color: white;
     font-size: .8rem;
+
     display: flex;
-    align-items: center;
-    height: 2rem;
-    justify-content: space-between;
+    align-items: flex-end;
+    gap: .75rem;
+
+    min-height: 2.5rem;
+    width: 100%;
 }
 
-.title div {
+.editorName {
     display: flex;
     align-items: center;
     gap: .25rem;
+    align-self: center;
+    min-width: 0;
+    flex: 1;
+}
+
+.teamDropdown {
+    flex-shrink: 0;
+}
+
+.runButtonContainer {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding-bottom: 0;
+    flex-shrink: 0;
 }
 
 .runButton {
     cursor: pointer;
-    border:none;
+    border: none;
     font-family: inherit;
     background-color: rgb(47, 103, 204);
     color: white;
-    height: 1.5rem;
+    height: 1.6rem;
     width: 5rem;
     border-radius: .25rem;
 }
